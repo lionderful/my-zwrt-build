@@ -83,6 +83,7 @@ jobs:
         run: |
           # 【方式 A】追加第三方插件源到 feeds.conf.default（按需取消注释并替换为目标仓库）：
           # echo "src-git extra https://github.com/<owner>/<repo>.git" >> feeds.conf.default
+          echo "src-git nikki-rs https://github.com/CHKayanami/OpenWrt-nikki-rs.git;main" >> "feeds.conf.default"
 
           # 【方式 B】直接克隆单个第三方插件仓库到 package/custom/：
           # mkdir -p package/custom
