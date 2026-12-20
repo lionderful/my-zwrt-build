@@ -81,14 +81,13 @@ jobs:
       - name: Add custom feeds / plugins (optional)
         working-directory: zwrt
         run: |
-          # 【方式 A】追加第三方插件源到 feeds.conf.default（按需取消注释并替换为目标仓库）：
-          echo "src-git honk https://github.com/kenzok8/openwrt-honk" >> feeds.conf.default
-          echo "src-git small https://github.com/kenzok8/small" >> feeds.conf.default
-
-          # 【方式 B】直接克隆单个第三方插件仓库到 package/custom/：
-          # mkdir -p package/custom
-          # git clone --depth=1 https://github.com/<owner>/<plugin-repo>.git package/custom/<plugin-repo>
-          # true
+          printf 'src-git daeuniverse https://github.com/daeuniverse/openwrt-packages.git^%s\n' "$HONK_FEED_REVISION" >> feeds.conf.default
+          ./scripts/feeds update daeuniverse
+          git clone --depth 1 --branch "$HONK_GIT_TAG" https://github.com/daeuniverse/honk.git feeds/daeuniverse/honk/src
+          test "$(git -C feeds/daeuniverse/honk/src rev-parse HEAD)" = "$HONK_REVISION"
+          ./scripts/feeds install -p daeuniverse vmlinux-btf-builtin honk luci-lib-daeuniverse luci-app-honk
+          test -L package/feeds/daeuniverse/honk
+          test ! -e package/honk
 
       - name: Update & install feeds
         working-directory: zwrt
