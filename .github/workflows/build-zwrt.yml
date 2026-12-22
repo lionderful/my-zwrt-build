@@ -81,13 +81,7 @@ jobs:
       - name: Add custom feeds / plugins (optional)
         working-directory: zwrt
         run: |
-          printf 'src-git daeuniverse https://github.com/daeuniverse/openwrt-packages.git^%s\n' "$HONK_FEED_REVISION" >> feeds.conf.default
-          ./scripts/feeds update daeuniverse
-          git clone --depth 1 --branch "$HONK_GIT_TAG" https://github.com/daeuniverse/honk.git feeds/daeuniverse/honk/src
-          test "$(git -C feeds/daeuniverse/honk/src rev-parse HEAD)" = "$HONK_REVISION"
-          ./scripts/feeds install -p daeuniverse vmlinux-btf-builtin honk luci-lib-daeuniverse luci-app-honk
-          test -L package/feeds/daeuniverse/honk
-          test ! -e package/honk
+          echo "src-git nikki-rs https://github.com/CHKayanami/OpenWrt-nikki-rs.git;main" >> "feeds.conf.default"
 
       - name: Update & install feeds
         working-directory: zwrt
