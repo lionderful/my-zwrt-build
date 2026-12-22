@@ -86,7 +86,7 @@ jobs:
 
           # 【方式 B】直接克隆单个第三方插件仓库到 package/custom/：
           mkdir -p package/custom
-          git clone --depth=1 https://github.com/<owner>/<plugin-repo>.git package/custom/<plugin-repo>
+          # git clone --depth=1 https://github.com/<owner>/<plugin-repo>.git package/custom/<plugin-repo>
           git clone --depth=1 https://github.com/CHKayanami/OpenWrt-nikki-rs.git package/custom/OpenWrt-nikki-rs
           # true
 
