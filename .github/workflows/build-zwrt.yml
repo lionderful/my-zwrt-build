@@ -84,6 +84,9 @@ jobs:
           # 【方式 A】追加第三方插件源到 feeds.conf.default（按需取消注释并替换为目标仓库）：
           # echo "src-git nikki-rs https://github.com/CHKayanami/OpenWrt-nikki-rs.git;main" >> "feeds.conf.default"
           # echo 'src-git nikki_rs https://github.com/CHKayanami/OpenWrt-nikki-rs.git;main' >> feeds.conf.default
+          echo 'src-git honk https://github.com/kenzok8/openwrt-honk' >> feeds.conf.default
+          echo 'src-git small https://github.com/kenzok8/small' >> feeds.conf.default
+          # 提供 v2ray-geoip / v2ray-geosite
 
           # 【方式 B】直接克隆单个第三方插件仓库到 package/custom/：
           # mkdir -p package/custom
